@@ -25,9 +25,6 @@ function copyDocument(srcPath: string, subpath: string[], targetPath: string, re
 
     logger.debug("path: " + srcPath + ", subpath: " + subpath + ", targetPath: " + targetPath)
 
-    if (subpath.length == 0)
-        subpath = ["images", "refers"]
-
     let pathRE = new RegExp("(.*)/((\\d{4})_[^/]*\.md)", "g")
     let matchValue = pathRE.exec(srcPath.replace(/\\/g, "/"))
     logger.debug(matchValue)
@@ -39,6 +36,12 @@ function copyDocument(srcPath: string, subpath: string[], targetPath: string, re
 
         srcFileName = matchValue[2]
         srcFileIndex = matchValue[3]
+    }
+
+    if (subpath.length == 0) {
+        subpath = ["refers"]
+        if (fs.existsSync(srcFilePath + "/images"))
+            subpath.unshift("images")
     }
 
     pathRE = new RegExp("(.*)/((\\d{4})_[^/]*\.md)", "g")

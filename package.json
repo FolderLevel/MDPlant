@@ -171,21 +171,6 @@
 			"type": "object",
 			"title": "MDPlant",
 			"properties": {
-				"MDPlant.plantuml.server": {
-					"type": "string",
-					"default": "http://www.plantuml.com/plantuml",
-					"description": "plantuml server"
-				},
-				"MDPlant.plantuml.image.suffix": {
-					"type": "string",
-					"default": "svg",
-					"description": "plantuml image suffix"
-				},
-				"MDPlant.plantuml.image.position": {
-					"type": "string",
-					"default": "up",
-					"description": "plantuml image position"
-				},
 				"MDPlant.paste.image.suffix": {
 					"type": "string",
 					"default": "png",
@@ -217,7 +202,6 @@
 		"@types/glob": "^7.1.1",
 		"@types/mocha": "^7.0.1",
 		"@types/node": "^12.11.7",
-		"@types/plantuml-encoder": "^1.4.2",
 		"@types/vscode": "^1.93.0",
 		"@types/vscode-webview": "^1.57.0",
 		"@typescript-eslint/eslint-plugin": "^6.7.0",
@@ -236,7 +220,6 @@
 	"dependencies": {
 		"fs-extra": "^10.1.0",
 		"node-xlsx": "^0.21.0",
-		"pangu": "^8.0.0",
-		"plantuml-encoder": "^1.4.0"
+		"pangu": "^8.0.0"
 	}
 }

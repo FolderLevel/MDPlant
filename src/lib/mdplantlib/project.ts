@@ -3,7 +3,6 @@ import * as fse from "fs-extra"
 import * as path from "path"
 import * as indentjs from "./indent"
 import * as tablejs from "./table"
-import * as plantumljs from "./plantuml"
 import * as listjs from "./list"
 import * as menujs from "./menu"
 import * as copyjs from "./copy"
@@ -85,7 +84,7 @@ function getLastDocInfo(docsPath: string): { type: string; index: number } {
  * @param {string} subProjectDir 
  */
 function newSubProject(subProjectDir: string): void {
-    let dirs = ["docs/images", "docs/refers"]
+    let dirs = ["docs/refers"]
 
     logger.debug("new subproject at: " + subProjectDir)
 
@@ -450,7 +449,6 @@ const projectTextBlockTypeEnum = {
     menu: 1,
     list: 2,
     table: 3,
-    plantuml: 4,
     indent: 5,
     copy: 6,
     author: 7,
@@ -484,9 +482,6 @@ function parseTextBlock(textBlock: string[], rootPath: string, cursorOffset: num
         } else if ((checkOutput = indentjs.isIndent(textBlock, rootPath, cursorOffset)).status) {
             type = projectTextBlockTypeEnum.indent
             logger.debug("parseTextBlock found indent")
-        } else if ((checkOutput = plantumljs.isPlantuml(textBlock, rootPath, cursorOffset)).status) {
-            type = projectTextBlockTypeEnum.plantuml
-            logger.debug("parseTextBlock found plantuml")
         } else if ((checkOutput = tablejs.isTable(textBlock, rootPath, cursorOffset)).status) {
             type = projectTextBlockTypeEnum.table
             logger.debug("parseTextBlock found table")

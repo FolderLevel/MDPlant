@@ -26,8 +26,9 @@ Markdown Tools
 * 文档、子文档目录以4位十进制数和`_`开始
 * README.md会自动收集docs/src目录下的数据，形成列表
 * docs文档平齐的目录下：
-  * images用于存放图片，图片名以4位十进制数和`_`开始
-  * refers用于存放参考文档，图片名以4位十进制数和`_`开始
+  * images用于存放图片；图片名以所属文档的4位十进制序号和`_`开始
+  * refers用于存放参考文档；文件名以所属文档的4位十进制序号和`_`开始
+  * 新模板不默认创建images目录；如果images目录不存在，粘贴的图片保存到refers，存在时保存到images
 * Markdown文本功能，不全部列举：
   * 支持文本、图片索引转换
   * 支持文档索引表格
@@ -35,7 +36,6 @@ Markdown Tools
   * 可以粘贴图片
   * 支持代码跟踪的层级关系转成tree的形式
   * 可以导入excel、csv、json成表格
-  * 支持PlantUML文本转换成图片
   * 支持行代码命令终端执行
 
 # 参考示例
@@ -59,7 +59,7 @@ Markdown Tools
 
 src/0000_Template/docs/refers/0002_green_image.tar.bz2
 
-src/0000_Template/docs/images/0002_green_image.png
+src/0000_Template/docs/refers/0002_green_image.png
 
 ## table
 
@@ -118,6 +118,8 @@ index标题，直接按快捷键后输入`.`后按快捷键，`.`表示当前目
 ## paste
 
 将图片复制到粘贴板，然后按快捷键，Ubuntu需要安装xclip
+
+如果当前文档同级目录存在`images`目录，图片保存到`images`；否则保存到`refers`（目录不存在时自动创建）。新建模板默认不生成`images`目录。
 
 
 

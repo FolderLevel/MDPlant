@@ -4,7 +4,7 @@
 
 # image
 
-![0002_green_image.png](images/0002_green_image.png)
+![0002_green_image.png](refers/0002_green_image.png)
 
 # refers
 

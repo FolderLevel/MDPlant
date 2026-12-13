@@ -106,11 +106,8 @@ function isList(textBlock: string[], rootPath: string, cursorOffset: number): { 
 
                 // table test/refers/0004_table.json
                 let tableRE = new RegExp("table[\\s:]*((\\d*)[x\\s*]*(\\d*)|([\\w\\/]*\\.(json|csv|xlsx|xls)))", "g")
-                let plantumlRE = new RegExp("(plantuml[\\s:]*([\\w\\/]*\\.(puml|plantuml|iuml|pu)?))", "g")
                 if (tableRE.exec(textBlock[cursorOffset].trim())) {
                     logger.debug("list skip match table")
-                } else if (plantumlRE.exec(textBlock[cursorOffset].trim())) {
-                    logger.debug("list skip plantuml file")
                 } else {
                     logger.debug("list match title with file")
                     found = true

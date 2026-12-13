@@ -8,7 +8,7 @@ Ctrl + Enter、CMC + Enter 快捷功能
 
 src/0000_Template/docs/refers/0002_green_image.tar.bz2
 
-src/0000_Template/docs/images/0002_green_image.png
+src/0000_Template/docs/refers/0002_green_image.png
 
 # table
 
@@ -75,13 +75,3 @@ table 5 5
 `copy `字段后跟相对路径或者绝对路径
 
 copy src/0000_Template/docs/0002_green_image.md
-
-# plantuml
-
-```plantuml
-@startuml
-actor -> zengjf: hello
-
-actor <- zengjf: hello
-@enduml
-```

@@ -230,9 +230,8 @@ function isIndent(textBlock: string[], rootPath: string, cursorOffset: number): 
     logger.debug("enter isIndent")
 
     if (textBlock.length > 1 && textBlock[cursorOffset].trim().length > 0) {
-        if (((textBlock[0].trim().startsWith("```") && !textBlock[0].trim().startsWith("```plantuml"))) 
-              && textBlock[1].trim().startsWith("* ")
-              && (textBlock[0].indexOf("`") <= textBlock[1].indexOf("*"))) {
+        if (textBlock[0].trim() === "```"
+              && textBlock[1].trim().startsWith("* ")) {
             logger.debug("indent block found")
             found = true
         }

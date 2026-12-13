@@ -22,14 +22,11 @@ NO.  |文件名称|摘要
 └── docs
     ├── 0001_red_image.md
     ├── 0002_green_image.md
-    ├── images
-    │   ├── 0001_red_image.png
-    │   └── 0002_green_image.png
     └── refers
+        ├── 0001_red_image.png
         ├── 0001_red_image.tar.bz2
+        ├── 0002_green_image.png
         └── 0002_green_image.tar.bz2
-
-3 directories, 7 files
 ```
 
 ## 目录说明
@@ -38,12 +35,13 @@ NO.  |文件名称|摘要
 * 所有的总结文档放在docs目录，示例：
   * docs/0001_red_image.md
   * docs/0002_green_image.md
-* 所有的引用图片放在docs/images目录，示例：
-  * docs/0001_red_image.md 引用 0001_red_image.png
-  * docs/0002_green_image.md 引用 0002_green_image.png
-* 所有的引用文档资料放在docs/refers目录，示例：
-  * docs/0001_red_image.md 引用 0001_red_image.tar.bz2
-  * docs/0002_green_image.md 引用 0002_green_image.tar.bz2
+* 所有的引用图片和文档资料放在docs/refers目录，示例：
+  * docs/0001_red_image.md 引用 refers/0001_red_image.png 和 refers/0001_red_image.tar.bz2
+  * docs/0002_green_image.md 引用 refers/0002_green_image.png 和 refers/0002_green_image.tar.bz2
+* 如果项目需要单独存放图片，可以在文档目录下创建images目录；
+* images中的图片和refers中的参考资料/图片，文件名都必须以所属文档的四位序号和下划线开始；
+  * 例如 0001_red_image.md 对应 0001_red_image.png、0001_red_image.tar.bz2；
+* 新建模板默认不创建images目录；粘贴图片时若images不存在则写入refers，若存在则写入images。
 
 ## 文档名命规范说明
 

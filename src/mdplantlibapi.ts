@@ -597,33 +597,6 @@ export function parseTextBlock(textBlock: string[], rootPath: string, cursorOffs
     return mdplantlib.parseTextBlock(textBlock, rootPath, cursorOffset)
 }
 
-export function convert2SequenceDiagram(contentArray: string[], startLine: number) {
-
-    let columnInterval = 2
-    let skipLevel = contentArray[0].indexOf("* ") / columnInterval
-    let countLeaderIndent = 0
-    let flagIndex = -1
-
-    // check list start with "* "
-    for (var i = 0; i < contentArray.length; i++) {
-        flagIndex = contentArray[i].indexOf("* ")
-        if ( flagIndex < 0 || (flagIndex % 2) != 0) {
-            vscode.window.showInformationMessage("检查数据格式：两个空格 * n + '* ' + 数据 (错误行：" + (startLine + i + 1) + ")")
-            return []
-        }
-
-        if (flagIndex == 0)
-            countLeaderIndent += 1
-    }
-
-    if (countLeaderIndent > 1) {
-        vscode.window.showInformationMessage("只能有一个根节点，请检查格式，发现: " + countLeaderIndent)
-        return []
-    }
-
-    return mdplantlib.convert2SequenceDiagram(contentArray, skipLevel).content.split("\n")
-}
-
 export function getConfig<T>(name: string, defaultValue: T): T {
     return vscode.workspace.getConfiguration().get<T>(name, defaultValue)
 }
@@ -632,15 +605,9 @@ export function setConfig(name: string, value: any) {
     return vscode.workspace.getConfiguration().update(name, value)
 }
 
-export function getHTTPPlantumlImage(contentArray: string[], suffix: string, filePath: string, callback: (status: boolean) => void) {
-    let plantumlServer :string = getConfig('MDPlant.plantuml.server', "http://www.plantuml.com/plantuml")
-    mdplantlib.getHTTPPlantumlImage(contentArray.join("\n"), plantumlServer, suffix, filePath, callback)
-}
-
 export async function saveImageFile(activeEditor: vscode.TextEditor, callback: (imageFileRelativePath: string) => void) {
     let currentEditorFile = activeEditor.document.uri.fsPath
     let editFileName = path.basename(currentEditorFile)
-    let currentFileDir = getRelativeDir(activeEditor)
 
     const indexRE = new RegExp("^\\d{1,4}_.*", "g")
     let filePrefix = ""
@@ -648,24 +615,22 @@ export async function saveImageFile(activeEditor: vscode.TextEditor, callback: (
         filePrefix = editFileName.split("_")[0] + "_"
     }
 
-    var fileNumber = 0
-    var editorFullPath = path.dirname(currentEditorFile)
-    if (fs.existsSync(editorFullPath + "/images")) {
-        var allImages = fs.readdirSync(editorFullPath + "/images")
-        for (var image in allImages) {
-            var imageName = allImages[image]
+    let editorFullPath = path.dirname(currentEditorFile)
+    let imageDirectory = fs.existsSync(path.join(editorFullPath, "images")) ? "images" : "refers"
+    let imageDirectoryPath = path.join(editorFullPath, imageDirectory)
+    let existingImages = fs.existsSync(imageDirectoryPath) ? fs.readdirSync(imageDirectoryPath) : []
 
-            if (imageName.startsWith(filePrefix)) {
-                var fileNumberString = imageName.split("_")[1].split(".")[0]
-                var currentFileNumber = Number(fileNumberString)
-                if (!Number.isNaN(currentFileNumber) && currentFileNumber >= fileNumber) {
-                    fileNumber = currentFileNumber + 1
-                }
+    var fileNumber = 0
+    for (const imageName of existingImages) {
+        if (imageName.startsWith(filePrefix)) {
+            let fileNumberString = imageName.slice(filePrefix.length).split("_")[0].split(".")[0]
+            let currentFileNumber = Number(fileNumberString)
+            if (!Number.isNaN(currentFileNumber) && currentFileNumber >= fileNumber) {
+                fileNumber = currentFileNumber + 1
             }
         }
-
-        filePrefix += String(fileNumber).padStart(4,'0')
     }
+    filePrefix += String(fileNumber).padStart(4,'0')
 
     await vscode.window.showInputBox(
     {    // 这个对象中所有参数都是可选参数
@@ -676,14 +641,11 @@ export async function saveImageFile(activeEditor: vscode.TextEditor, callback: (
         prompt:'save image name',        // 在输入框下方的提示信息
     }).then(msg => {
         if (msg != undefined && msg.length > 0) {
-            let imageFileRelativePath = ""
-            if (fs.existsSync(getRootPath(activeEditor) + "/" + currentFileDir + "/images")) {
-                imageFileRelativePath = "images/" + msg
-            } else {
-                imageFileRelativePath = msg
+            if (!fs.existsSync(imageDirectoryPath)) {
+                fs.mkdirSync(imageDirectoryPath, { recursive: true })
             }
 
-            callback(imageFileRelativePath)
+            callback(imageDirectory + "/" + msg)
         }
     })
 }
